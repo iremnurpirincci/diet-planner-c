@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-// Kişi bilgilerini tutan yapı
+// KiÅŸi bilgilerini tutan yapÄ±
 typedef struct {
     char ad[50];
     char soyad[50];
@@ -12,21 +12,21 @@ typedef struct {
     double kilo;
 } Kisi;
 
-// Ağaç düğümü yapısı
+// AÄŸaÃ§ dÃ¼ÄŸÃ¼mÃ¼ yapÄ±sÄ±
 typedef struct Dugum {
     Kisi kisi;
     struct Dugum* sol;
     struct Dugum* sag;
 } Dugum;
 
-// Stack veri yapısı
+// Stack veri yapÄ±sÄ±
 typedef struct {
     Dugum** elemanlar;
     int ust;
     int kapasite;
 } Stack;
 
-// Diyet listesi yapısı
+// Diyet listesi yapÄ±sÄ±
 typedef struct {
     char* kahvalti;
     char* ogle;
@@ -34,7 +34,7 @@ typedef struct {
     char* atistirmaliklar;
 } DiyetListesi;
 
-// Stack fonksiyonları
+// Stack fonksiyonlarÄ±
 void stackOlustur(Stack* stack, int kapasite) {
     stack->elemanlar = (Dugum**)malloc(sizeof(Dugum*) * kapasite);
     stack->ust = -1;
@@ -57,7 +57,7 @@ Dugum* stackCikar(Stack* stack) {
     return stack->elemanlar[stack->ust--];
 }
 
-// Ağaç fonksiyonları
+// AÄŸaÃ§ fonksiyonlarÄ±
 Dugum* dugumOlustur(Kisi kisi) {
     Dugum* yeniDugum = (Dugum*)malloc(sizeof(Dugum));
     yeniDugum->kisi = kisi;
@@ -88,7 +88,7 @@ void agaciGoster(Dugum* agac) {
     }
 }
 
-// Merge sıralama algoritması
+// Merge sÄ±ralama algoritmasÄ±
 void merge(Kisi dizi[], int sol, int orta, int sag) {
     int n1 = orta - sol + 1;
     int n2 = sag - orta;
@@ -131,26 +131,26 @@ void mergeSort(Kisi dizi[], int sol, int sag) {
     }
 }
 
-// Vücut kitle indeksi hesaplama
+// VÃ¼cut kitle indeksi hesaplama
 double vucutKitleIndeksiHesapla(double boy, double kilo) {
     return kilo / ((boy / 100) * (boy / 100));
 }
 
-// Diyet listesi oluşturma
+// Diyet listesi oluÅŸturma
 DiyetListesi diyetListesiOlustur(Kisi kisi) {
     DiyetListesi diyetListe;
 
-    // Vücut kitle indeksine göre diyet listesi seçimi
+    // VÃ¼cut kitle indeksine gÃ¶re diyet listesi seÃ§imi
     if (vucutKitleIndeksiHesapla(kisi.boy, kisi.kilo) < 25.0) {
         // Birinci diyet listesi
         diyetListe.kahvalti = "Kahvalti:\n1 su bardagi sut\n1 porsiyon meyve\n1 dilim yulaf ezmesi\nOgle Yemegi:\n1 tabak sebze corbasi\n1 porsiyon izgara balik\n1 porsiyon sebze\nAksam Yemegi:\n1 tabak salata\n1 porsiyon tavuk veya hindi\n1 porsiyon sebze\nAtistirmaliklar:\nMeyve\nKuruyemis\nYogurt";
 
     } else {
-        // İkinci diyet listesi
+        // Ä°kinci diyet listesi
         diyetListe.kahvalti = "Kahvalti:\n2 yumurta\n1 dilim tam bugday ekmegi\n1 porsiyon meyve\nOgle Yemegi:\n1 porsiyon izgara et veya tavuk\n1 porsiyon sebze\nAksam Yemegi:\n1 porsiyon balik\n1 porsiyon sebze\nAtistirmaliklar:\nKuruyemis\nTam tahillar\nProtein barlari";
     }
 
-    // Diğer öğünler için aynı diyet listesini kullan
+    // DiÄŸer Ã¶ÄŸÃ¼nler iÃ§in aynÄ± diyet listesini kullan
     diyetListe.ogle = diyetListe.kahvalti;
     diyetListe.aksam = diyetListe.kahvalti;
     diyetListe.atistirmaliklar = diyetListe.kahvalti;
@@ -209,7 +209,7 @@ int main() {
                 printf("Vucut kitle indeksi hesaplanacak kisinin adini girin: ");
                 scanf("%s", arananAd);
 
-                // İlgili kişiyi ağaçta ara
+                // Ä°lgili kiÅŸiyi aÄŸaÃ§ta ara
                 Dugum* temp = agac;
                 while (temp != NULL && strcmp(temp->kisi.ad, arananAd) != 0) {
                     if (strcmp(arananAd, temp->kisi.ad) < 0) {
@@ -225,14 +225,14 @@ int main() {
                     double vki = vucutKitleIndeksiHesapla(temp->kisi.boy, temp->kisi.kilo);
                     printf("%s %s isimli kisinin vucut kitle indeksi: %.2lf\n", temp->kisi.ad, temp->kisi.soyad, vki);
 
-                    // Diyet listesini oluştur ve göster
+                    // Diyet listesini oluÅŸtur ve gÃ¶ster
                     DiyetListesi diyetListe = diyetListesiOlustur(temp->kisi);
                     printf("\nDiyet Listesi:\n%s\n", diyetListe.kahvalti);
                 }
                 break;
             }
             case 0: {
-                // Çıkış yap
+                // Ã‡Ä±kÄ±ÅŸ yap
                 break;
             }
             default:

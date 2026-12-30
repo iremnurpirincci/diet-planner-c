@@ -1,0 +1,10 @@
+# Derleme çıktıları
+*.o
+*.exe
+*.out
+diet-planner
+
+# İşletim sistemi ve editör
+.DS_Store
+.idea/
+.vscode/
