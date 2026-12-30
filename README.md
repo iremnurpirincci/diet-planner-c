@@ -5,7 +5,7 @@ Kişi bilgilerini kaydeden, vücut kitle indeksini (VKİ) hesaplayan ve sonuca g
 ## Kullanılan yapılar
 
 - **İkili arama ağacı:** kişileri ada göre saklar ve alfabetik listeler.
-- **Yığın (stack):** silme menüsünde kullanılır.
+- **Yığın (stack):** ekleme sırasını tutar; silme seçeneği en son eklenen kişiyi siler.
 - **Merge sort:** kişileri kiloya göre sıralayan fonksiyon; menüye bağlı değildir.
 
 ## Derleme ve çalıştırma
@@ -15,11 +15,7 @@ gcc -Wall -o diet-planner main.c
 ./diet-planner          # Windows: diet-planner.exe
 ```
 
-Menü: kişi ekleme, silme, listeleme, VKİ hesaplama ve diyet listesi gösterme.
-
-## Bilinen sorun
-
-"Kisi Sil" seçeneği düğümü bellekten siler ama ağaçtan çıkarmaz. Silme işleminden sonra listeleme yapmak hataya yol açabilir.
+Menü: kişi ekleme, son ekleneni silme, listeleme, VKİ hesaplama ve diyet listesi gösterme.
 
 ## Geliştirenler
 

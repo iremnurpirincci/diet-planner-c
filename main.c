@@ -80,6 +80,39 @@ Dugum* agacaEkle(Dugum* agac, Kisi kisi) {
     return agac;
 }
 
+// Son eklenen düğümü bulur. Yeni düğüm her zaman kendi arama yolunun sonundaki yapraktır.
+Dugum* sonEkleneniBul(Dugum* agac, const char* ad) {
+    while (1) {
+        Dugum* sonraki = strcmp(ad, agac->kisi.ad) < 0 ? agac->sol : agac->sag;
+        if (sonraki == NULL) {
+            return agac;
+        }
+        agac = sonraki;
+    }
+}
+
+// Verilen yaprağı ağaçtan ayırır, güncel kökü döner. Belleği serbest bırakmaz.
+// Silme son eklenenden başladığı için hedef her zaman yapraktır.
+Dugum* yapragiAyir(Dugum* agac, Dugum* hedef) {
+    if (agac == NULL || agac == hedef) {
+        return NULL;
+    }
+    if (strcmp(hedef->kisi.ad, agac->kisi.ad) < 0) {
+        agac->sol = yapragiAyir(agac->sol, hedef);
+    } else {
+        agac->sag = yapragiAyir(agac->sag, hedef);
+    }
+    return agac;
+}
+
+void agaciBosalt(Dugum* agac) {
+    if (agac != NULL) {
+        agaciBosalt(agac->sol);
+        agaciBosalt(agac->sag);
+        free(agac);
+    }
+}
+
 void agaciGoster(Dugum* agac) {
     if (agac != NULL) {
         agaciGoster(agac->sol);
@@ -167,15 +200,26 @@ int main() {
     do {
         printf("\n1. Kisi Ekle\n2. Kisi Sil\n3. Kisi Listele\n4. VKI Hesapla ve Diyet Listesini Goster\n0. Cikis\n");
         printf("Seciminizi yapin: ");
-        scanf("%d", &secim);
+        int okunan = scanf("%d", &secim);
+        if (okunan == EOF) {
+            break;
+        }
+        if (okunan != 1) {
+            scanf("%*[^\n]"); // Sayı olmayan girdiyi atla
+            secim = -1;
+        }
 
         switch (secim) {
             case 1: {
+                if (stack.ust == stack.kapasite - 1) {
+                    printf("Kapasite dolu, yeni kisi eklenemiyor.\n");
+                    break;
+                }
                 Kisi yeniKisi;
                 printf("Ad: ");
-                scanf("%s", yeniKisi.ad);
+                scanf("%49s", yeniKisi.ad);
                 printf("Soyad: ");
-                scanf("%s", yeniKisi.soyad);
+                scanf("%49s", yeniKisi.soyad);
                 printf("Cinsiyet (E/K): ");
                 scanf(" %c", &yeniKisi.cinsiyet);
                 printf("Yas: ");
@@ -186,7 +230,7 @@ int main() {
                 scanf("%lf", &yeniKisi.kilo);
 
                 agac = agacaEkle(agac, yeniKisi);
-                stackEkle(&stack, agac);
+                stackEkle(&stack, sonEkleneniBul(agac, yeniKisi.ad));
                 break;
             }
             case 2: {
@@ -195,6 +239,7 @@ int main() {
                 } else {
                     Dugum* silinecekDugum = stackCikar(&stack);
                     printf("%s %s isimli kisi silindi.\n", silinecekDugum->kisi.ad, silinecekDugum->kisi.soyad);
+                    agac = yapragiAyir(agac, silinecekDugum);
                     free(silinecekDugum);
                 }
                 break;
@@ -207,7 +252,7 @@ int main() {
             case 4: {
                 char arananAd[50];
                 printf("Vucut kitle indeksi hesaplanacak kisinin adini girin: ");
-                scanf("%s", arananAd);
+                scanf("%49s", arananAd);
 
                 // İlgili kişiyi ağaçta ara
                 Dugum* temp = agac;
@@ -241,8 +286,7 @@ int main() {
 
     } while (secim != 0);
 
-
-
-
+    agaciBosalt(agac);
+    free(stack.elemanlar);
     return 0;
 }
